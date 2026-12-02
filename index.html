@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>버트니 (Buttony) · TACTILE COZY CHRISTMAS ARCHIVE</title>
+  <title>버트니 BUTTONY</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond (Serif for Buttony logo), Noto Sans KR & Pretendard fallback -->
+  <!-- Google Font: Gowun Dodum (고운 돋움) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -17,26 +17,15 @@
         extend: {
           colors: {
             paper: '#F6F2EA',
-            paperSoft: '#EFEAE0',
             paperCard: '#FAF7F2',
             pine: '#1B4332',
             pineDark: '#122E22',
-            pineLight: '#2D6A4F',
             crimson: '#9E2A2B',
             crimsonDark: '#7A1E1F',
-            crimsonSoft: '#F8ECEC',
-            gold: '#C59B27',
-            ink: '#23201E',
-            muted: '#6E665F'
+            ink: '#23201E'
           },
           fontFamily: {
-            serifLogo: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          },
-          boxShadow: {
-            tactile: '0 6px 18px -4px rgba(27, 67, 50, 0.12), 0 2px 6px -1px rgba(35, 32, 30, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
-            tactileHover: '0 12px 26px -6px rgba(158, 42, 43, 0.16), 0 4px 10px -2px rgba(27, 67, 50, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
-            emboss: 'inset 0 1px 2px rgba(35, 32, 30, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9)'
+            sans: ['"Gowun Dodum"', 'sans-serif']
           }
         }
       }
@@ -44,988 +33,164 @@
   </script>
 
   <style>
-    /* 따뜻한 코튼/크라프트 종이 질감 배경 */
+    /* 전체 폰트를 고운 돋움으로 고정 */
+    *, *::before, *::after {
+      font-family: 'Gowun Dodum', sans-serif !important;
+    }
+
+    /* 따뜻한 종이 질감 배경 */
     body {
       background-color: #F6F2EA;
       background-image:
         radial-gradient(rgba(27, 67, 50, 0.045) 1px, transparent 0),
-        radial-gradient(rgba(158, 42, 43, 0.035) 1px, transparent 0),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(239, 234, 224, 0.5) 100%);
-      background-size: 28px 28px, 37px 37px, 100% 100%;
-      background-position: 0 0, 14px 19px, 0 0;
+        radial-gradient(rgba(158, 42, 43, 0.035) 1px, transparent 0);
+      background-size: 28px 28px, 37px 37px;
+      background-position: 0 0, 14px 19px;
       color: #23201E;
-      font-family: 'Noto Sans KR', sans-serif;
       overflow-x: hidden;
     }
 
-    /* 음각/양각 Tactile 로고 스타일 */
-    .tactile-wordmark {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: 0.03em;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 1px rgba(35, 32, 30, 0.14);
-    }
-
-    /* 입체 단추 배지 (4구멍 단추 디테일) */
-    .button-motif {
+    /* 네모 스티치 박스 스타일 */
+    .stitch-box {
       position: relative;
-      border-radius: 9999px;
-      box-shadow:
-        0 3px 6px rgba(18, 46, 34, 0.28),
-        inset 0 2px 3px rgba(255, 255, 255, 0.55),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+      background-color: #FAF7F2;
+      border: 2px dashed #1B4332;
+      box-shadow: inset 0 0 0 5px #F6F2EA, inset 0 0 0 6.5px rgba(158, 42, 43, 0.45);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .button-motif::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border-radius: 9999px;
-      border: 1px dashed rgba(255, 255, 255, 0.42);
-      pointer-events: none;
+    .stitch-box:hover,
+    .stitch-box.drag-over {
+      border-color: #9E2A2B;
+      background-color: #F3ECE3;
+      box-shadow: inset 0 0 0 5px #F6F2EA, inset 0 0 0 6.5px rgba(27, 67, 50, 0.45);
     }
 
-    /* 스크롤바 커스텀 */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #EFEAE0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C5BBAE;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #1B4332;
-    }
-
-    /* 드래그 오버 하이라이트 */
-    .drop-active {
-      border-color: #9E2A2B !important;
-      background-color: rgba(158, 42, 43, 0.06) !important;
-      transform: scale(1.005);
-    }
-
-    /* 카드 등장 애니메이션 */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .card-enter {
-      animation: fadeSlideUp 0.28s ease-out both;
+    .stitch-box.drag-over {
+      transform: scale(1.01);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
 
-  <!-- 상단 크리스마스 리본 라인 -->
+  <!-- 상단 레드 & 그린 라인 -->
   <div class="h-1.5 w-full bg-gradient-to-r from-pine via-crimson to-pine"></div>
 
-  <!-- 메인 헤더 영역 -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-paper/90 border-b border-pine/15 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-
-        <!-- 좌측: 버트니(Buttony) Tactile Cozy 브랜드 헤더 -->
-        <div class="flex items-center gap-3.5">
-          <!-- 단추 모티프 엠블럼 -->
-          <div class="button-motif w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-crimson via-[#B53435] to-crimsonDark flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 48 48" class="w-8 h-8 text-paper/95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.55" />
-              <circle cx="19" cy="19" r="2.3" fill="currentColor" />
-              <circle cx="29" cy="19" r="2.3" fill="currentColor" />
-              <circle cx="19" cy="29" r="2.3" fill="currentColor" />
-              <circle cx="29" cy="29" r="2.3" fill="currentColor" />
-              <!-- 실 스티치 느낌 -->
-              <path d="M18.5 18.5L29.5 29.5" stroke="#F6F2EA" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7" />
-              <path d="M29.5 18.5L18.5 29.5" stroke="#F6F2EA" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7" />
-            </svg>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap items-baseline gap-2">
-              <h1 class="text-2xl sm:text-3xl font-bold text-pineDark tracking-tight">
-                버트니 <span class="tactile-wordmark font-semibold text-crimson text-xl sm:text-2xl ml-0.5">Buttony</span>
-              </h1>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pine/10 text-pine border border-pine/20">
-                🎄 Dec / Jan 런칭 준비
-              </span>
-            </div>
-            <p class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-muted mt-0.5">
-              TACTILE COZY · CHRISTMAS ARCHIVE
-            </p>
-          </div>
-        </div>
-
-        <!-- 중앙/우측: 빠른 통계 배지 + 주요 액션 버튼들 -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-2.5">
-          <!-- 통계 요약 칩 -->
-          <div id="statsSummary" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-paperCard border border-pine/15 shadow-emboss text-xs">
-            <span class="font-semibold text-pineDark">전체 <strong id="statTotal" class="text-crimson text-sm">0</strong>개</span>
-            <span class="text-muted/50">|</span>
-            <span class="text-muted hidden sm:inline">즐겨찾기 <strong id="statFav" class="text-pineDark">0</strong></span>
-            <span class="text-muted/50 hidden sm:inline">|</span>
-            <span id="statTopCat" class="text-muted hidden md:inline">준비중</span>
-          </div>
-
-          <!-- 샘플 불러오기 -->
-          <button
-            id="btnLoadSamples"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-paperCard hover:bg-pine/10 text-pineDark border border-pine/25 shadow-sm transition active:scale-95 cursor-pointer"
-            title="단추 케이스 크리스마스 레퍼런스 샘플 채우기"
-          >
-            샘플 레퍼런스 불러오기
-          </button>
-
-          <!-- 초기화 -->
-          <button
-            id="btnResetAll"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-paperCard hover:bg-crimson/10 text-crimson border border-crimson/25 shadow-sm transition active:scale-95 cursor-pointer"
-            title="저장된 모든 레퍼런스 삭제"
-          >
-            초기화
-          </button>
-
-          <!-- 이미지 추가 CTA -->
-          <button
-            id="btnOpenAddModal"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-crimson to-crimsonDark hover:from-crimsonDark hover:to-crimson text-white shadow-tactile transition active:scale-95 flex items-center gap-1.5 cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            이미지 추가
-          </button>
-        </div>
-      </div>
-
-      <!-- 카테고리별 세부 카운트 스트립 (한눈에 파악) -->
-      <div id="categoryCountStrip" class="mt-3 pt-2.5 border-t border-pine/10 flex items-center gap-2 overflow-x-auto pb-0.5 text-[11px] text-muted">
-        <!-- JS로 렌더링됨 -->
-      </div>
+  <!-- 최소화된 헤더: 버트니 BUTTONY만 표시 -->
+  <header class="border-b border-pine/15 bg-paper/90 backdrop-blur-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-center sm:justify-start gap-3">
+      <span class="w-3 h-3 rounded-full bg-crimson shrink-0"></span>
+      <h1 class="text-2xl sm:text-3xl text-pineDark tracking-wide">
+        버트니 <span class="text-crimson">BUTTONY</span>
+      </h1>
+      <span class="w-3 h-3 rounded-full bg-pine shrink-0"></span>
     </div>
   </header>
 
-  <!-- 알림 토스트 메시지 박스 (alert() 대체) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+  <!-- 메인 영역 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-  <!-- 메인 콘텐츠 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- 빠른 드래그앤드롭 & 붙여넣기(Ctrl+V/Cmd+V) 스트립 -->
-    <section
-      id="quickDropZone"
-      aria-label="빠른 이미지 업로드 영역"
-      class="rounded-2xl border-2 border-dashed border-pine/30 bg-paperCard/80 hover:border-crimson/50 transition-all p-4 sm:p-5 shadow-tactile"
-    >
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-pine/10 border border-pine/20 flex items-center justify-center text-pine shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-pineDark flex flex-wrap items-center gap-2">
-              <span>이미지를 여기에 끌어다 놓거나 바로 붙여넣기 하세요</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-crimsonSoft text-crimson border border-crimson/20">
-                Ctrl+V / Cmd+V 지원
-              </span>
-            </h2>
-            <p class="text-xs text-muted mt-0.5">
-              인스타·핀터레스트·촬영본 이미지를 여러 장 한꺼번에 넣어도 브라우저에 자동 저장되어 언제든 한눈에 볼 수 있어요.
-            </p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pine hover:bg-pineDark text-white shadow-sm cursor-pointer transition active:scale-95">
-            파일 선택(다중 가능)
-            <input id="quickFileInput" type="file" accept="image/*" multiple class="hidden" />
-          </label>
-          <button
-            id="btnQuickUrlMode"
-            type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-paperSoft hover:bg-pine/10 text-pineDark border border-pine/20 transition active:scale-95 cursor-pointer"
-          >
-            URL / 상세 메모 추가
-          </button>
-        </div>
+    <!-- 네모 스티치 업로드 박스 ('upload!' 텍스트만 표시, 클릭/드래그/붙여넣기 지원) -->
+    <section class="flex justify-center">
+      <div
+        id="stitchUploadBox"
+        role="button"
+        tabindex="0"
+        aria-label="upload!"
+        class="stitch-box w-full max-w-md h-36 sm:h-40 rounded-2xl flex items-center justify-center cursor-pointer select-none"
+      >
+        <span class="text-2xl sm:text-3xl text-pine tracking-wider">upload!</span>
+        <input id="fileInput" type="file" accept="image/*" multiple class="hidden" />
       </div>
     </section>
 
-    <!-- 필터 탭 · 검색 · 정렬 · 백업 컨트롤 바 -->
-    <section class="bg-paperCard rounded-2xl border border-pine/15 p-3.5 sm:p-4 shadow-tactile space-y-3.5">
-      <!-- 카테고리 필터 탭 -->
-      <div id="categoryTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1">
+    <!-- 저장된 레퍼런스 이미지 그리드 -->
+    <section aria-label="저장된 이미지 목록">
+      <div id="imageGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         <!-- JS로 렌더링됨 -->
-      </div>
-
-      <!-- 검색 + 정렬 + JSON 내보내기/가져오기 -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-pine/10">
-        <!-- 검색 입력 -->
-        <div class="relative flex-1 max-w-md">
-          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="브랜드명, 단추 디테일, 원단, 아이디어 메모 검색..."
-            class="w-full pl-9 pr-8 py-2 rounded-xl bg-paper border border-pine/20 focus:border-pine focus:outline-none text-xs sm:text-sm text-ink placeholder:text-muted/70"
-          />
-          <button
-            id="btnClearSearch"
-            type="button"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-crimson text-xs px-1 cursor-pointer"
-            title="검색어 지우기"
-          >
-            ✕
-          </button>
-        </div>
-
-        <!-- 정렬 및 JSON 백업/복원 -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-1.5 bg-paper rounded-xl p-1 border border-pine/15 text-xs">
-            <button
-              id="sortNewest"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg font-semibold bg-pine text-white transition cursor-pointer"
-            >
-              최신순
-            </button>
-            <button
-              id="sortFavFirst"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer"
-            >
-              ★ 즐겨찾기 우선
-            </button>
-          </div>
-
-          <!-- 그리드 밀도 토글 (컴팩트 / 일반) -->
-          <div class="flex items-center gap-1 bg-paper rounded-xl p-1 border border-pine/15 text-xs" title="보기 밀도">
-            <button
-              id="densityCompact"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg font-semibold bg-crimson text-white transition cursor-pointer"
-            >
-              한눈에(컴팩트)
-            </button>
-            <button
-              id="densityComfortable"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer"
-            >
-              여유롭게
-            </button>
-          </div>
-
-          <!-- JSON 백업 내보내기 / 가져오기 -->
-          <button
-            id="btnExportJson"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-paper hover:bg-pine/10 text-pineDark border border-pine/20 transition cursor-pointer"
-            title="레퍼런스 데이터를 JSON 파일로 백업"
-          >
-            JSON 내보내기
-          </button>
-          <label
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-paper hover:bg-pine/10 text-pineDark border border-pine/20 transition cursor-pointer"
-            title="백업한 JSON 파일 불러오기"
-          >
-            JSON 가져오기
-            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- 레퍼런스 갤러리 그리드 -->
-    <section aria-label="레퍼런스 목록">
-      <div id="referenceGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        <!-- JS로 카드 렌더링 -->
-      </div>
-
-      <!-- 빈 상태 안내 -->
-      <div id="emptyState" class="hidden rounded-2xl border border-pine/15 bg-paperCard/90 p-10 text-center shadow-tactile">
-        <div class="button-motif w-14 h-14 mx-auto bg-gradient-to-br from-pine to-pineDark flex items-center justify-center mb-3">
-          <span class="text-2xl">🧵</span>
-        </div>
-        <h3 id="emptyTitle" class="text-base sm:text-lg font-bold text-pineDark">아직 등록된 단추 케이스 레퍼런스가 없어요</h3>
-        <p id="emptyDesc" class="text-xs sm:text-sm text-muted mt-1 max-w-md mx-auto">
-          마음에 드는 단추 폰케이스 디자인 이미지를 추가하거나, 샘플 레퍼런스를 불러와 크리스마스 무드보드를 채워보세요.
-        </p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          <button
-            id="emptyAddBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-crimson hover:bg-crimsonDark text-white shadow-tactile transition cursor-pointer"
-          >
-            + 첫 레퍼런스 추가하기
-          </button>
-          <button
-            id="emptySampleBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine hover:bg-pineDark text-white shadow-sm transition cursor-pointer"
-          >
-            샘플 레퍼런스 불러오기
-          </button>
-        </div>
       </div>
     </section>
   </main>
 
-  <!-- 푸터 -->
-  <footer class="border-t border-pine/15 bg-paperSoft/80 py-5 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-pine inline-block"></span>
-        <span class="font-semibold text-pineDark">버트니 (Buttony)</span>
-        <span>· 나만의 단추 케이스 레퍼런스 노트 (브라우저 LocalStorage 저장)</span>
-      </div>
-      <div>12월 말 ~ 1월 브랜드 런칭을 위한 Tactile Cozy Archive</div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- 1. 이미지 추가 / 상세 편집 모달                                         -->
-  <!-- ===================================================================== -->
-  <div id="addEditModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-paperCard border border-pine/20 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden my-auto card-enter">
-      <!-- 모달 헤더 -->
-      <div class="px-5 py-4 bg-gradient-to-r from-pineDark via-pine to-pineDark text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-3 h-3 rounded-full bg-crimson border border-white/50"></span>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-bold">새 레퍼런스 추가</h3>
-        </div>
-        <button id="btnCloseAddModal" type="button" class="text-white/80 hover:text-white text-xl leading-none px-1.5 cursor-pointer" aria-label="닫기">
-          ✕
-        </button>
-      </div>
-
-      <!-- 모달 폼 -->
-      <form id="referenceForm" class="p-5 space-y-4">
-        <input type="hidden" id="editId" />
-
-        <!-- 드래그앤드롭 & 파일 선택 영역 -->
-        <div
-          id="modalDropZone"
-          class="rounded-xl border-2 border-dashed border-pine/30 bg-paper p-4 text-center transition hover:border-crimson/50"
-        >
-          <div id="previewBox" class="hidden mb-3 relative">
-            <img id="modalImagePreview" src="" alt="미리보기" class="max-h-52 mx-auto rounded-lg object-contain shadow-sm border border-pine/15 bg-white" />
-            <button
-              id="btnRemovePreview"
-              type="button"
-              class="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-crimson/10 text-crimson hover:bg-crimson/20 cursor-pointer"
-            >
-              이미지 지우기
-            </button>
-          </div>
-
-          <div id="dropPrompt" class="space-y-1.5">
-            <p class="text-xs sm:text-sm font-semibold text-pineDark">
-              이미지를 드래그하거나 파일을 선택하세요
-            </p>
-            <p class="text-[11px] text-muted">
-              모달이 열린 상태에서 <strong class="text-crimson">Ctrl+V / Cmd+V</strong>로 클립보드 이미지를 바로 붙여넣을 수도 있어요.
-            </p>
-            <div class="pt-1.5">
-              <label class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-pine hover:bg-pineDark text-white cursor-pointer transition">
-                기기의 이미지 선택
-                <input id="modalFileInput" type="file" accept="image/*" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- 선택적 이미지 URL 입력 -->
-        <div>
-          <label for="imageUrlInput" class="block text-xs font-semibold text-pineDark mb-1">
-            또는 이미지 URL 직접 입력 (선택)
-          </label>
-          <div class="flex gap-2">
-            <input
-              id="imageUrlInput"
-              type="url"
-              placeholder="https://example.com/button-case.jpg"
-              class="flex-1 px-3 py-2 rounded-xl bg-paper border border-pine/20 focus:border-pine focus:outline-none text-xs sm:text-sm"
-            />
-            <button
-              id="btnApplyUrl"
-              type="button"
-              class="px-3 py-2 rounded-xl text-xs font-semibold bg-paperSoft hover:bg-pine/15 text-pineDark border border-pine/20 transition cursor-pointer shrink-0"
-            >
-              URL 불러오기
-            </button>
-          </div>
-        </div>
-
-        <!-- 제목 / 브랜드 노트 & 카테고리 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="titleInput" class="block text-xs font-semibold text-pineDark mb-1">
-              제목 / 브랜드 노트 <span class="text-crimson">*</span>
-            </label>
-            <input
-              id="titleInput"
-              type="text"
-              required
-              placeholder="예: @cozy_atelier 자개 4구 단추 케이스"
-              class="w-full px-3 py-2 rounded-xl bg-paper border border-pine/20 focus:border-pine focus:outline-none text-xs sm:text-sm"
-            />
-          </div>
-
-          <div>
-            <label for="categorySelect" class="block text-xs font-semibold text-pineDark mb-1">
-              카테고리 태그
-            </label>
-            <select
-              id="categorySelect"
-              class="w-full px-3 py-2 rounded-xl bg-paper border border-pine/20 focus:border-pine focus:outline-none text-xs sm:text-sm font-medium text-pineDark"
-            >
-              <!-- JS 옵션 주입 -->
-            </select>
-          </div>
-        </div>
-
-        <!-- 메모 / 아이디어 노트 -->
-        <div>
-          <label for="memoInput" class="block text-xs font-semibold text-pineDark mb-1">
-            메모 / 디자인 아이디어
-          </label>
-          <textarea
-            id="memoInput"
-            rows="3"
-            placeholder="단추 크기, 실 색상 조합, 케이스 베이스(투명/하드/실리콘), 12월 크리스마스 에디션 적용 포인트 등 메모를 남겨보세요."
-            class="w-full px-3 py-2 rounded-xl bg-paper border border-pine/20 focus:border-pine focus:outline-none text-xs sm:text-sm resize-none"
-          ></textarea>
-        </div>
-
-        <!-- 즐겨찾기 체크박스 -->
-        <label class="flex items-center gap-2 text-xs sm:text-sm font-medium text-pineDark cursor-pointer select-none">
-          <input id="favCheckbox" type="checkbox" class="w-4 h-4 accent-crimson rounded" />
-          <span>★ 즐겨찾기(핵심 레퍼런스)로 고정하기</span>
-        </label>
-
-        <!-- 액션 버튼 -->
-        <div class="pt-2 border-t border-pine/10 flex items-center justify-end gap-2">
-          <button
-            id="btnCancelModal"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-paperSoft hover:bg-pine/10 text-muted border border-pine/15 transition cursor-pointer"
-          >
-            취소
-          </button>
-          <button
-            type="submit"
-            class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-crimson to-crimsonDark hover:from-crimsonDark hover:to-crimson text-white shadow-tactile transition cursor-pointer"
-          >
-            아카이브에 저장
-          </button>
-        </div>
-      </form>
+  <!-- 라이트박스 모달 -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-4">
+    <div class="relative max-w-4xl w-full max-h-[90vh] bg-paperCard rounded-2xl border border-pine/20 p-3 sm:p-5 shadow-2xl flex flex-col items-center justify-center">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="닫기"
+        class="self-end mb-2 px-3 py-1 rounded-xl bg-crimson text-white text-sm hover:bg-crimsonDark transition cursor-pointer"
+      >
+        ✕
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt="확대 이미지"
+        class="max-h-[76vh] w-auto max-w-full object-contain rounded-xl"
+      />
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. 풀사이즈 라이트박스 프리뷰 모달                                      -->
-  <!-- ===================================================================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-paperCard border border-pine/25 rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto card-enter">
-      <!-- 상단 바 -->
-      <div class="px-4 sm:px-6 py-3.5 bg-paperSoft border-b border-pine/15 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="lbCategoryBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pine text-white shrink-0">
-            카테고리
-          </span>
-          <h3 id="lbTitle" class="text-sm sm:text-base font-bold text-pineDark truncate">
-            레퍼런스 제목
-          </h3>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="lbFavBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-crimson/25 bg-paper hover:bg-crimsonSoft text-crimson transition cursor-pointer"
-          >
-            ★ 즐겨찾기
-          </button>
-          <button
-            id="lbEditBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-pine/25 bg-paper hover:bg-pine/10 text-pineDark transition cursor-pointer"
-          >
-            수정
-          </button>
-          <button
-            id="btnCloseLightbox"
-            type="button"
-            class="w-8 h-8 rounded-xl bg-pine/10 hover:bg-crimson hover:text-white text-pineDark flex items-center justify-center font-bold transition cursor-pointer"
-            aria-label="라이트박스 닫기"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- 이미지 + 메모 영역 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-8 bg-[#EAE4D9] flex items-center justify-center p-4 sm:p-6 min-h-[260px] sm:min-h-[380px]">
-          <img
-            id="lbImage"
-            src=""
-            alt=""
-            class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-lg bg-white"
-          />
-        </div>
-        <div class="lg:col-span-4 p-5 flex flex-col justify-between bg-paperCard border-t lg:border-t-0 lg:border-l border-pine/15 space-y-4">
-          <div class="space-y-3">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-crimson">
-              DESIGN IDEA &amp; MEMO
-            </div>
-            <p id="lbMemo" class="text-xs sm:text-sm text-ink leading-relaxed whitespace-pre-line bg-paper p-3.5 rounded-xl border border-pine/10 min-h-[110px]">
-              메모 내용이 여기에 표시됩니다.
-            </p>
-            <div class="text-[11px] text-muted flex items-center justify-between pt-1">
-              <span>등록일</span>
-              <span id="lbDate" class="font-medium text-pineDark">-</span>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-pine/10 flex items-center justify-between gap-2">
-            <button
-              id="lbDeleteBtn"
-              type="button"
-              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-crimson/10 hover:bg-crimson text-crimson hover:text-white transition cursor-pointer"
-            >
-              삭제하기
-            </button>
-            <button
-              id="lbCloseBottomBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl text-xs font-semibold bg-pine hover:bg-pineDark text-white transition cursor-pointer"
-            >
-              닫기
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 3. 확인 다이얼로그 모달 (confirm() 대체)                               -->
-  <!-- ===================================================================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4">
-    <div class="bg-paperCard border border-pine/20 rounded-2xl max-w-sm w-full p-5 shadow-2xl card-enter space-y-4">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-full bg-crimson/15 text-crimson flex items-center justify-center font-bold text-sm">!</span>
-        <h4 id="confirmTitle" class="text-base font-bold text-pineDark">확인</h4>
-      </div>
-      <p id="confirmMessage" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button
-          id="btnConfirmCancel"
-          type="button"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-paperSoft hover:bg-pine/10 text-pineDark border border-pine/15 transition cursor-pointer"
-        >
-          취소
-        </button>
-        <button
-          id="btnConfirmOk"
-          type="button"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-crimson hover:bg-crimsonDark text-white transition cursor-pointer"
-        >
-          확인
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 애플리케이션 로직                                                       -->
-  <!-- ===================================================================== -->
   <script>
-    /**
-     * 버트니 (Buttony) 단추 케이스 레퍼런스 아카이브 스크립트
-     * - LocalStorage 기반 영구 저장 (이미지 Data URL 및 메타데이터)
-     * - 드래그앤드롭, 다중 파일 선택, Ctrl+V/Cmd+V 클립보드 붙여넣기, URL 입력 지원
-     * - 카테고리 필터, 검색, 정렬(최신순/즐겨찾기 우선), 컴팩트/여유 그리드, JSON 백업/복원
-     */
+    const STORAGE_KEY = 'buttony_minimal_images_v1';
 
-    const STORAGE_KEY = 'buttony_christmas_archive_v1';
+    let images = [];
 
-    const CATEGORIES = [
-      '전체',
-      '단추 배치·구도',
-      '원단·질감',
-      '키치·장식',
-      '컬러·무드'
-    ];
+    const stitchUploadBox = document.getElementById('stitchUploadBox');
+    const fileInput = document.getElementById('fileInput');
+    const imageGrid = document.getElementById('imageGrid');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
 
-    // SVG 기반 자체 완결형 샘플 레퍼런스 이미지 생성 헬퍼 (외부 이미지 깨짐 방지)
-    function createSampleSvgDataUrl({ bgStart, bgEnd, accent, secondary, title, badge, patternType }) {
-      let motifSvg = '';
-      if (patternType === 'grid-buttons') {
-        const coords = [
-          [95, 130], [175, 130], [255, 130],
-          [95, 205], [175, 205], [255, 205],
-          [95, 280], [175, 280], [255, 280]
-        ];
-        motifSvg = coords.map(([cx, cy], idx) => {
-          const fill = idx % 2 === 0 ? accent : secondary;
-          return `
-            <g transform="translate(${cx}, ${cy})">
-              <circle r="24" fill="rgba(0,0,0,0.14)" transform="translate(2,3)" />
-              <circle r="24" fill="${fill}" stroke="#FFFDF9" stroke-width="2" />
-              <circle r="17" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3" />
-              <circle cx="-5" cy="-5" r="2.8" fill="#FFFDF9" />
-              <circle cx="5" cy="-5" r="2.8" fill="#FFFDF9" />
-              <circle cx="-5" cy="5" r="2.8" fill="#FFFDF9" />
-              <circle cx="5" cy="5" r="2.8" fill="#FFFDF9" />
-            </g>
-          `;
-        }).join('');
-      } else if (patternType === 'tactile-fabric') {
-        motifSvg = `
-          <defs>
-            <pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse">
-              <rect width="16" height="16" fill="none" />
-              <path d="M0 8 H16 M8 0 V16" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-            </pattern>
-          </defs>
-          <rect x="65" y="95" width="220" height="230" rx="28" fill="url(#weave)" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
-          <g transform="translate(175, 210)">
-            <circle r="44" fill="rgba(0,0,0,0.18)" transform="translate(3,4)" />
-            <circle r="44" fill="${accent}" stroke="#F6F2EA" stroke-width="3" />
-            <circle cx="-10" cy="-10" r="4.5" fill="#F6F2EA" />
-            <circle cx="10" cy="-10" r="4.5" fill="#F6F2EA" />
-            <circle cx="-10" cy="10" r="4.5" fill="#F6F2EA" />
-            <circle cx="10" cy="10" r="4.5" fill="#F6F2EA" />
-          </g>
-        `;
-      } else if (patternType === 'kitsch-charm') {
-        motifSvg = `
-          <g transform="translate(135, 165)">
-            <circle r="34" fill="${accent}" stroke="#FFF" stroke-width="2.5" />
-            <circle cx="-7" cy="-7" r="3.5" fill="#FFF" />
-            <circle cx="7" cy="-7" r="3.5" fill="#FFF" />
-            <circle cx="-7" cy="7" r="3.5" fill="#FFF" />
-            <circle cx="7" cy="7" r="3.5" fill="#FFF" />
-          </g>
-          <g transform="translate(225, 235)">
-            <polygon points="0,-36 10,-11 36,-11 15,5 23,31 0,15 -23,31 -15,5 -36,-11 -10,-11" fill="${secondary}" stroke="#FFF" stroke-width="2" />
-            <circle r="7" fill="#FFFDF9" />
-          </g>
-          <path d="M90 275 Q175 235 265 145" stroke="#FFFDF9" stroke-width="2.5" stroke-dasharray="6 5" fill="none" opacity="0.7" />
-        `;
-      } else {
-        motifSvg = `
-          <circle cx="135" cy="185" r="52" fill="${accent}" opacity="0.92" />
-          <circle cx="215" cy="235" r="52" fill="${secondary}" opacity="0.92" />
-          <g transform="translate(175, 210)">
-            <circle r="28" fill="#F6F2EA" />
-            <circle cx="-6" cy="-6" r="3" fill="${accent}" />
-            <circle cx="6" cy="-6" r="3" fill="${accent}" />
-            <circle cx="-6" cy="6" r="3" fill="${secondary}" />
-            <circle cx="6" cy="6" r="3" fill="${secondary}" />
-          </g>
-        `;
-      }
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="350" height="420" viewBox="0 0 350 420">
-          <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgStart}" />
-              <stop offset="100%" stop-color="${bgEnd}" />
-            </linearGradient>
-          </defs>
-          <rect width="350" height="420" rx="24" fill="url(#bgGrad)" />
-          <rect x="14" y="14" width="322" height="392" rx="18" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-          <rect x="24" y="24" width="120" height="26" rx="13" fill="rgba(255,255,255,0.9)" />
-          <text x="84" y="41" font-family="sans-serif" font-size="11" font-weight="700" fill="#1B4332" text-anchor="middle">${badge}</text>
-          ${motifSvg}
-          <rect x="24" y="346" width="302" height="48" rx="12" fill="rgba(255,255,255,0.92)" />
-          <text x="175" y="375" font-family="sans-serif" font-size="13" font-weight="700" fill="#23201E" text-anchor="middle">${title}</text>
-        </svg>
-      `.trim();
-
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    const SAMPLE_REFERENCES = [
-      {
-        id: 'sample-1',
-        title: '크림슨 & 파인 3x3 단추 그리드 레이아웃',
-        category: '단추 배치·구도',
-        memo: '케이스 중앙에 9개 단추를 정갈하게 배열한 구도. 빨강·초록 단추를 교차 배치하면 크리스마스 시즌 에디션으로 딱 맞을 듯!',
-        imageUrl: createSampleSvgDataUrl({
-          bgStart: '#1B4332',
-          bgEnd: '#122E22',
-          accent: '#C93B3B',
-          secondary: '#E9C46A',
-          title: '3x3 단추 그리드 · 크리스마스 배치',
-          badge: '단추 배치·구도',
-          patternType: 'grid-buttons'
-        }),
-        isFavorite: true,
-        createdAt: Date.now() - 1000 * 60 * 60 * 5
-      },
-      {
-        id: 'sample-2',
-        title: '코지 체크 울 패치 + 빅 4구 단추 포인트',
-        category: '원단·질감',
-        memo: 'Tactile Cozy 무드에 어울리는 포근한 패브릭 텍스처. 단추 구멍에 크림색 실 X자 스티치 마감을 주면 수공예 감성이 살아남.',
-        imageUrl: createSampleSvgDataUrl({
-          bgStart: '#9E2A2B',
-          bgEnd: '#6E1B1C',
-          accent: '#1B4332',
-          secondary: '#F6F2EA',
-          title: '울 패브릭 + 빅 단추 스티치',
-          badge: '원단·질감',
-          patternType: 'tactile-fabric'
-        }),
-        isFavorite: true,
-        createdAt: Date.now() - 1000 * 60 * 60 * 4
-      },
-      {
-        id: 'sample-3',
-        title: '홀리데이 스타 참 & 미니 단추 믹스',
-        category: '키치·장식',
-        memo: '단추만 단독으로 두기보다 별/리본/미니 버튼 참을 살짝 곁들인 키치한 조합. 12월 선물용 패키지와 함께 제안하기 좋은 스타일.',
-        imageUrl: createSampleSvgDataUrl({
-          bgStart: '#2D6A4F',
-          bgEnd: '#1B4332',
-          accent: '#D62828',
-          secondary: '#F4A261',
-          title: '스타 참 + 버튼 믹스 매치',
-          badge: '키치·장식',
-          patternType: 'kitsch-charm'
-        }),
-        isFavorite: false,
-        createdAt: Date.now() - 1000 * 60 * 60 * 3
-      },
-      {
-        id: 'sample-4',
-        title: '딥 포레스트 그린 + 버건디 레드 컬러 밸런스',
-        category: '컬러·무드',
-        memo: '원색 빨강·초록보다 살짝 차분한 딥 그린과 크림슨/버건디 조합이 성숙하고 고급스러운 브랜드 톤을 만듦.',
-        imageUrl: createSampleSvgDataUrl({
-          bgStart: '#E8DFCE',
-          bgEnd: '#D6CBB8',
-          accent: '#9E2A2B',
-          secondary: '#1B4332',
-          title: '딥 그린 & 크림슨 컬러 팔레트',
-          badge: '컬러·무드',
-          patternType: 'color-mood'
-        }),
-        isFavorite: false,
-        createdAt: Date.now() - 1000 * 60 * 60 * 2
-      }
-    ];
-
-    // 애플리케이션 상태
-    let state = {
-      references: [],
-      selectedCategory: '전체',
-      searchQuery: '',
-      sortBy: 'newest', // 'newest' | 'favFirst'
-      density: 'compact', // 'compact' | 'comfortable'
-      activeLightboxId: null
-    };
-
-    // DOM 요소 참조
-    const dom = {
-      statTotal: document.getElementById('statTotal'),
-      statFav: document.getElementById('statFav'),
-      statTopCat: document.getElementById('statTopCat'),
-      categoryCountStrip: document.getElementById('categoryCountStrip'),
-      categoryTabs: document.getElementById('categoryTabs'),
-      referenceGrid: document.getElementById('referenceGrid'),
-      emptyState: document.getElementById('emptyState'),
-      emptyTitle: document.getElementById('emptyTitle'),
-      emptyDesc: document.getElementById('emptyDesc'),
-      searchInput: document.getElementById('searchInput'),
-      btnClearSearch: document.getElementById('btnClearSearch'),
-      sortNewest: document.getElementById('sortNewest'),
-      sortFavFirst: document.getElementById('sortFavFirst'),
-      densityCompact: document.getElementById('densityCompact'),
-      densityComfortable: document.getElementById('densityComfortable'),
-      quickDropZone: document.getElementById('quickDropZone'),
-      quickFileInput: document.getElementById('quickFileInput'),
-      btnQuickUrlMode: document.getElementById('btnQuickUrlMode'),
-      btnOpenAddModal: document.getElementById('btnOpenAddModal'),
-      btnLoadSamples: document.getElementById('btnLoadSamples'),
-      btnResetAll: document.getElementById('btnResetAll'),
-      btnExportJson: document.getElementById('btnExportJson'),
-      importJsonInput: document.getElementById('importJsonInput'),
-      emptyAddBtn: document.getElementById('emptyAddBtn'),
-      emptySampleBtn: document.getElementById('emptySampleBtn'),
-      toastContainer: document.getElementById('toastContainer'),
-
-      // 추가/수정 모달
-      addEditModal: document.getElementById('addEditModal'),
-      modalTitle: document.getElementById('modalTitle'),
-      btnCloseAddModal: document.getElementById('btnCloseAddModal'),
-      btnCancelModal: document.getElementById('btnCancelModal'),
-      referenceForm: document.getElementById('referenceForm'),
-      editId: document.getElementById('editId'),
-      modalDropZone: document.getElementById('modalDropZone'),
-      previewBox: document.getElementById('previewBox'),
-      modalImagePreview: document.getElementById('modalImagePreview'),
-      btnRemovePreview: document.getElementById('btnRemovePreview'),
-      dropPrompt: document.getElementById('dropPrompt'),
-      modalFileInput: document.getElementById('modalFileInput'),
-      imageUrlInput: document.getElementById('imageUrlInput'),
-      btnApplyUrl: document.getElementById('btnApplyUrl'),
-      titleInput: document.getElementById('titleInput'),
-      categorySelect: document.getElementById('categorySelect'),
-      memoInput: document.getElementById('memoInput'),
-      favCheckbox: document.getElementById('favCheckbox'),
-
-      // 라이트박스 모달
-      lightboxModal: document.getElementById('lightboxModal'),
-      lbCategoryBadge: document.getElementById('lbCategoryBadge'),
-      lbTitle: document.getElementById('lbTitle'),
-      lbImage: document.getElementById('lbImage'),
-      lbMemo: document.getElementById('lbMemo'),
-      lbDate: document.getElementById('lbDate'),
-      lbFavBtn: document.getElementById('lbFavBtn'),
-      lbEditBtn: document.getElementById('lbEditBtn'),
-      lbDeleteBtn: document.getElementById('lbDeleteBtn'),
-      btnCloseLightbox: document.getElementById('btnCloseLightbox'),
-      lbCloseBottomBtn: document.getElementById('lbCloseBottomBtn'),
-
-      // 확인 모달
-      confirmModal: document.getElementById('confirmModal'),
-      confirmTitle: document.getElementById('confirmTitle'),
-      confirmMessage: document.getElementById('confirmMessage'),
-      btnConfirmCancel: document.getElementById('btnConfirmCancel'),
-      btnConfirmOk: document.getElementById('btnConfirmOk')
-    };
-
-    let currentModalImageData = '';
-    let pendingConfirmCallback = null;
-
-    // =====================================================================
-    // 토스트 알림 & 확인 다이얼로그 헬퍼
-    // =====================================================================
-    function showToast(message, type = 'success') {
-      const toast = document.createElement('div');
-      const colorClass =
-        type === 'error'
-          ? 'bg-crimson text-white border-crimsonDark'
-          : type === 'info'
-          ? 'bg-pineDark text-white border-pine'
-          : 'bg-pine text-white border-pineDark';
-
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 card-enter ${colorClass}`;
-      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
-      dom.toastContainer.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(6px)';
-        toast.style.transition = 'all 0.2s ease';
-        setTimeout(() => toast.remove(), 220);
-      }, 2600);
-    }
-
-    function openConfirmModal(title, message, onOk) {
-      dom.confirmTitle.textContent = title;
-      dom.confirmMessage.textContent = message;
-      pendingConfirmCallback = onOk;
-      dom.confirmModal.classList.remove('hidden');
-      dom.confirmModal.classList.add('flex');
-    }
-
-    function closeConfirmModal() {
-      dom.confirmModal.classList.add('hidden');
-      dom.confirmModal.classList.remove('flex');
-      pendingConfirmCallback = null;
-    }
-
-    dom.btnConfirmCancel.addEventListener('click', closeConfirmModal);
-    dom.btnConfirmOk.addEventListener('click', () => {
-      const cb = pendingConfirmCallback;
-      closeConfirmModal();
-      if (typeof cb === 'function') cb();
-    });
-
-    // =====================================================================
-    // LocalStorage 저장 및 로드
-    // =====================================================================
-    function saveToStorage() {
+    function loadImages() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.references));
-      } catch (err) {
-        console.error('LocalStorage 저장 오류:', err);
-        showToast('브라우저 저장 용량이 가득 찼습니다. 큰 이미지는 줄이거나 JSON으로 백업해 주세요.', 'error');
+        const saved = localStorage.getItem(STORAGE_KEY);
+        images = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(images)) images = [];
+      } catch (e) {
+        console.error('이미지 불러오기 오류:', e);
+        images = [];
       }
     }
 
-    function loadFromStorage() {
+    function saveImages() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === null) {
-          // 최초 방문 시 샘플 레퍼런스 제공
-          state.references = [...SAMPLE_REFERENCES];
-          saveToStorage();
-        } else {
-          const parsed = JSON.parse(raw);
-          state.references = Array.isArray(parsed) ? parsed : [];
-        }
-      } catch (err) {
-        console.error('LocalStorage 로드 오류:', err);
-        state.references = [...SAMPLE_REFERENCES];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(images));
+      } catch (e) {
+        console.error('이미지 저장 오류 (저장 용량 초과 가능):', e);
       }
     }
 
-    // =====================================================================
-    // 이미지 파일 -> 압축/리사이즈 Data URL 변환 (용량 효율화)
-    // =====================================================================
-    function fileToCompressedDataUrl(file, maxDimension = 1200, quality = 0.84) {
+    // 이미지 크기 조절 후 Data URL 변환
+    function readImageAsDataUrl(file, maxSize = 1280, quality = 0.85) {
       return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith('image/')) {
-          reject(new Error('이미지 파일만 지원됩니다.'));
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('이미지 파일이 아닙니다.'));
           return;
         }
 
-        // SVG 파일은 그대로 Data URL 변환
         if (file.type === 'image/svg+xml') {
           const reader = new FileReader();
           reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error('SVG 파일을 읽을 수 없습니다.'));
+          reader.onerror = reject;
           reader.readAsDataURL(file);
           return;
         }
 
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
             let { width, height } = img;
-            if (width > maxDimension || height > maxDimension) {
+            if (width > maxSize || height > maxSize) {
               if (width > height) {
-                height = Math.round((height * maxDimension) / width);
-                width = maxDimension;
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
               } else {
-                width = Math.round((width * maxDimension) / height);
-                height = maxDimension;
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
               }
             }
 
@@ -1036,924 +201,182 @@
             ctx.drawImage(img, 0, 0, width, height);
 
             try {
-              const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-              const dataUrl = outType === 'image/png'
-                ? canvas.toDataURL('image/png')
-                : canvas.toDataURL('image/jpeg', quality);
-              resolve(dataUrl);
-            } catch (canvasErr) {
-              resolve(e.target.result);
+              const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              resolve(mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              resolve(ev.target.result);
             }
           };
-          img.onerror = () => reject(new Error('이미지를 디코딩할 수 없습니다.'));
-          img.src = e.target.result;
+          img.onerror = reject;
+          img.src = ev.target.result;
         };
-        reader.onerror = () => reject(new Error('파일 읽기에 실패했습니다.'));
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    // 여러 파일을 한 번에 레퍼런스로 추가 (빠른 드롭/붙여넣기용)
-    async function addMultipleFilesQuickly(files, defaultCategory = '단추 배치·구도') {
-      const imageFiles = Array.from(files).filter((f) => f.type && f.type.startsWith('image/'));
-      if (imageFiles.length === 0) {
-        showToast('선택된 항목 중 이미지 파일이 없습니다.', 'error');
-        return;
-      }
+    async function handleIncomingFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type && f.type.startsWith('image/'));
+      if (files.length === 0) return;
 
-      let addedCount = 0;
-      for (const file of imageFiles) {
+      let added = false;
+      for (const file of files) {
         try {
-          const dataUrl = await fileToCompressedDataUrl(file);
-          const cleanName = (file.name || '붙여넣기 단추 레퍼런스').replace(/\.[^/.]+$/, '');
-          const newItem = {
-            id: 'ref-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-            title: cleanName,
-            category: state.selectedCategory !== '전체' ? state.selectedCategory : defaultCategory,
-            memo: '',
-            imageUrl: dataUrl,
-            isFavorite: false,
-            createdAt: Date.now() + addedCount
-          };
-          state.references.unshift(newItem);
-          addedCount++;
+          const dataUrl = await readImageAsDataUrl(file);
+          images.unshift({
+            id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            src: dataUrl
+          });
+          added = true;
         } catch (err) {
           console.error(err);
         }
       }
 
-      if (addedCount > 0) {
-        saveToStorage();
-        renderAll();
-        showToast(`${addedCount}개의 레퍼런스 이미지가 버트니 아카이브에 저장되었습니다!`);
+      if (added) {
+        saveImages();
+        renderGrid();
       }
     }
 
-    // =====================================================================
-    // 렌더링 함수들
-    // =====================================================================
-    function renderAll() {
-      renderStats();
-      renderCategoryTabs();
-      renderReferenceGrid();
+    function deleteImage(id) {
+      images = images.filter((item) => item.id !== id);
+      saveImages();
+      renderGrid();
     }
 
-    function renderStats() {
-      const total = state.references.length;
-      const favCount = state.references.filter((r) => r.isFavorite).length;
-
-      dom.statTotal.textContent = total;
-      dom.statFav.textContent = favCount;
-
-      // 카테고리별 개수 계산
-      const counts = {};
-      CATEGORIES.slice(1).forEach((cat) => {
-        counts[cat] = state.references.filter((r) => r.category === cat).length;
-      });
-
-      // 가장 많은 카테고리 찾기
-      let topCat = '등록 전';
-      let maxVal = 0;
-      Object.entries(counts).forEach(([cat, cnt]) => {
-        if (cnt > maxVal) {
-          maxVal = cnt;
-          topCat = `${cat} (${cnt})`;
-        }
-      });
-      dom.statTopCat.textContent = total > 0 ? `최다: ${topCat}` : '등록 전';
-
-      // 카테고리 카운트 스트립 렌더링
-      dom.categoryCountStrip.innerHTML = CATEGORIES.slice(1)
-        .map((cat) => {
-          const cnt = counts[cat] || 0;
-          return `
-            <button
-              type="button"
-              data-jump-cat="${escapeHtml(cat)}"
-              class="px-2.5 py-1 rounded-lg bg-paperCard hover:bg-pine/10 border border-pine/15 text-pineDark transition shrink-0 cursor-pointer"
-            >
-              ${escapeHtml(cat)} <strong class="text-crimson">${cnt}</strong>
-            </button>
-          `;
-        })
-        .join('');
-
-      dom.categoryCountStrip.querySelectorAll('[data-jump-cat]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.selectedCategory = btn.getAttribute('data-jump-cat');
-          renderAll();
-        });
-      });
-    }
-
-    function renderCategoryTabs() {
-      dom.categoryTabs.innerHTML = CATEGORIES.map((cat) => {
-        const isActive = state.selectedCategory === cat;
-        const count =
-          cat === '전체'
-            ? state.references.length
-            : state.references.filter((r) => r.category === cat).length;
-
-        const activeClasses =
-          cat === '전체'
-            ? 'bg-pine text-white border-pine shadow-sm'
-            : 'bg-crimson text-white border-crimson shadow-sm';
-
-        const inactiveClasses =
-          'bg-paper hover:bg-pine/10 text-pineDark border-pine/20';
-
-        return `
-          <button
-            type="button"
-            data-cat="${escapeHtml(cat)}"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition shrink-0 flex items-center gap-1.5 cursor-pointer ${isActive ? activeClasses : inactiveClasses}"
-          >
-            <span>${escapeHtml(cat)}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-pine/10 text-pineDark'}">${count}</span>
-          </button>
-        `;
-      }).join('');
-
-      dom.categoryTabs.querySelectorAll('[data-cat]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.selectedCategory = btn.getAttribute('data-cat');
-          renderAll();
-        });
-      });
-    }
-
-    function getFilteredAndSortedReferences() {
-      const q = state.searchQuery.trim().toLowerCase();
-
-      const filtered = state.references.filter((item) => {
-        const matchesCat = state.selectedCategory === '전체' || item.category === state.selectedCategory;
-        if (!matchesCat) return false;
-        if (!q) return true;
-        const hay = `${item.title || ''} ${item.category || ''} ${item.memo || ''}`.toLowerCase();
-        return hay.includes(q);
-      });
-
-      return filtered.sort((a, b) => {
-        if (state.sortBy === 'favFirst') {
-          if (a.isFavorite !== b.isFavorite) {
-            return a.isFavorite ? -1 : 1;
-          }
-        }
-        return (b.createdAt || 0) - (a.createdAt || 0);
-      });
-    }
-
-    function renderReferenceGrid() {
-      const list = getFilteredAndSortedReferences();
-
-      // 그리드 밀도 클래스 적용
-      if (state.density === 'compact') {
-        dom.referenceGrid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-3.5';
-      } else {
-        dom.referenceGrid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5';
-      }
-
-      if (list.length === 0) {
-        dom.referenceGrid.innerHTML = '';
-        dom.emptyState.classList.remove('hidden');
-
-        if (state.searchQuery.trim() || state.selectedCategory !== '전체') {
-          dom.emptyTitle.textContent = '조건에 맞는 레퍼런스가 없어요';
-          dom.emptyDesc.textContent = '다른 카테고리 탭을 선택하거나 검색어를 지워보세요.';
-        } else {
-          dom.emptyTitle.textContent = '아직 등록된 단추 케이스 레퍼런스가 없어요';
-          dom.emptyDesc.textContent =
-            '마음에 드는 단추 폰케이스 디자인 이미지를 추가하거나, 샘플 레퍼런스를 불러와 크리스마스 무드보드를 채워보세요.';
-        }
-        return;
-      }
-
-      dom.emptyState.classList.add('hidden');
-
-      dom.referenceGrid.innerHTML = list
-        .map((item) => {
-          const isCompact = state.density === 'compact';
-          const imgHeightClass = isCompact ? 'aspect-[4/5]' : 'aspect-square';
-          const fallbackSvg = createSampleSvgDataUrl({
-            bgStart: '#EFEAE0',
-            bgEnd: '#E2DBD0',
-            accent: '#9E2A2B',
-            secondary: '#1B4332',
-            title: '이미지 로드 실패',
-            badge: '오류',
-            patternType: 'color-mood'
-          });
-
-          return `
-            <article
-              data-card-id="${escapeHtml(item.id)}"
-              class="card-enter group rounded-2xl bg-paperCard border border-pine/15 hover:border-crimson/40 shadow-tactile hover:shadow-tactileHover transition-all duration-200 overflow-hidden flex flex-col justify-between"
-            >
-              <!-- 이미지 썸네일 영역 -->
-              <div class="relative ${imgHeightClass} bg-[#EAE4D9] overflow-hidden cursor-pointer" data-open-lightbox="${escapeHtml(item.id)}">
-                <img
-                  src="${escapeAttr(item.imageUrl)}"
-                  alt="${escapeAttr(item.title)}"
-                  loading="lazy"
-                  onerror="this.onerror=null; this.src='${escapeAttr(fallbackSvg)}';"
-                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                />
-
-                <!-- 상단 배지 & 즐겨찾기 버튼 -->
-                <div class="absolute top-2 left-2 right-2 flex items-start justify-between gap-1.5 pointer-events-none">
-                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-pineDark/85 text-paper backdrop-blur-xs shadow-xs">
-                    ${escapeHtml(item.category || '기타')}
-                  </span>
-
-                  <button
-                    type="button"
-                    data-toggle-fav="${escapeHtml(item.id)}"
-                    aria-label="즐겨찾기 토글"
-                    class="pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center text-sm shadow-sm transition active:scale-90 cursor-pointer ${
-                      item.isFavorite
-                        ? 'bg-crimson text-white'
-                        : 'bg-paper/90 text-muted hover:text-crimson'
-                    }"
-                    title="${item.isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}"
-                  >
-                    ${item.isFavorite ? '★' : '☆'}
-                  </button>
-                </div>
-
-                <!-- 호버 시 확대 힌트 -->
-                <div class="absolute inset-x-0 bottom-0 py-1.5 px-2 bg-gradient-to-t from-ink/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span class="text-[10px] font-semibold text-white">🔍 크게 보기</span>
-                </div>
-              </div>
-
-              <!-- 카드 본문 (제목, 메모, 수정/삭제) -->
-              <div class="${isCompact ? 'p-2.5' : 'p-3.5'} flex-1 flex flex-col justify-between gap-2">
-                <div>
-                  <h3
-                    data-open-lightbox="${escapeHtml(item.id)}"
-                    class="${isCompact ? 'text-xs' : 'text-sm'} font-bold text-pineDark hover:text-crimson cursor-pointer line-clamp-1 transition"
-                    title="${escapeAttr(item.title)}"
-                  >
-                    ${escapeHtml(item.title)}
-                  </h3>
-                  ${
-                    item.memo
-                      ? `<p class="${isCompact ? 'text-[11px] line-clamp-1' : 'text-xs line-clamp-2'} text-muted mt-0.5 leading-snug" title="${escapeAttr(item.memo)}">${escapeHtml(item.memo)}</p>`
-                      : `<p class="text-[11px] text-muted/50 italic mt-0.5">메모 없음</p>`
-                  }
-                </div>
-
-                <div class="pt-1.5 border-t border-pine/10 flex items-center justify-between text-[11px]">
-                  <button
-                    type="button"
-                    data-edit-id="${escapeHtml(item.id)}"
-                    class="text-pine hover:text-pineDark font-semibold px-1.5 py-0.5 rounded hover:bg-pine/10 transition cursor-pointer"
-                  >
-                    메모·수정
-                  </button>
-                  <button
-                    type="button"
-                    data-delete-id="${escapeHtml(item.id)}"
-                    class="text-muted hover:text-crimson font-semibold px-1.5 py-0.5 rounded hover:bg-crimson/10 transition cursor-pointer"
-                  >
-                    삭제
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-
-      // 카드 이벤트 바인딩
-      dom.referenceGrid.querySelectorAll('[data-open-lightbox]').forEach((el) => {
-        el.addEventListener('click', () => {
-          openLightbox(el.getAttribute('data-open-lightbox'));
-        });
-      });
-
-      dom.referenceGrid.querySelectorAll('[data-toggle-fav]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleFavorite(btn.getAttribute('data-toggle-fav'));
-        });
-      });
-
-      dom.referenceGrid.querySelectorAll('[data-edit-id]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openAddEditModal(btn.getAttribute('data-edit-id'));
-        });
-      });
-
-      dom.referenceGrid.querySelectorAll('[data-delete-id]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          deleteReference(btn.getAttribute('data-delete-id'));
-        });
-      });
-    }
-
-    // =====================================================================
-    // CRUD 및 즐겨찾기 액션
-    // =====================================================================
-    function toggleFavorite(id) {
-      const target = state.references.find((r) => r.id === id);
-      if (!target) return;
-      target.isFavorite = !target.isFavorite;
-      saveToStorage();
-      renderAll();
-      showToast(target.isFavorite ? '★ 즐겨찾기에 고정했어요.' : '즐겨찾기에서 해제했어요.', 'info');
-    }
-
-    function deleteReference(id) {
-      const target = state.references.find((r) => r.id === id);
-      if (!target) return;
-
-      openConfirmModal(
-        '레퍼런스 삭제',
-        `"${target.title}" 레퍼런스를 아카이브에서 삭제할까요?`,
-        () => {
-          state.references = state.references.filter((r) => r.id !== id);
-          saveToStorage();
-          if (state.activeLightboxId === id) {
-            closeLightbox();
-          }
-          renderAll();
-          showToast('레퍼런스를 삭제했습니다.');
-        }
-      );
-    }
-
-    // =====================================================================
-    // 추가 / 수정 모달 관리
-    // =====================================================================
-    function populateCategorySelect() {
-      dom.categorySelect.innerHTML = CATEGORIES.slice(1)
-        .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
-        .join('');
-    }
-
-    function setModalPreview(src) {
-      currentModalImageData = src || '';
-      if (currentModalImageData) {
-        dom.modalImagePreview.src = currentModalImageData;
-        dom.previewBox.classList.remove('hidden');
-        dom.dropPrompt.classList.add('hidden');
-      } else {
-        dom.modalImagePreview.src = '';
-        dom.previewBox.classList.add('hidden');
-        dom.dropPrompt.classList.remove('hidden');
-      }
-    }
-
-    function openAddEditModal(editTargetId = null, focusUrl = false) {
-      populateCategorySelect();
-      dom.modalFileInput.value = '';
-      dom.imageUrlInput.value = '';
-
-      if (editTargetId) {
-        const item = state.references.find((r) => r.id === editTargetId);
-        if (!item) return;
-        dom.modalTitle.textContent = '레퍼런스 메모 및 정보 수정';
-        dom.editId.value = item.id;
-        dom.titleInput.value = item.title || '';
-        dom.categorySelect.value = item.category || CATEGORIES[1];
-        dom.memoInput.value = item.memo || '';
-        dom.favCheckbox.checked = Boolean(item.isFavorite);
-        setModalPreview(item.imageUrl || '');
-      } else {
-        dom.modalTitle.textContent = '새 단추 케이스 레퍼런스 추가';
-        dom.editId.value = '';
-        dom.titleInput.value = '';
-        dom.categorySelect.value =
-          state.selectedCategory !== '전체' ? state.selectedCategory : CATEGORIES[1];
-        dom.memoInput.value = '';
-        dom.favCheckbox.checked = false;
-        setModalPreview('');
-      }
-
-      dom.addEditModal.classList.remove('hidden');
-      dom.addEditModal.classList.add('flex');
-
-      setTimeout(() => {
-        if (focusUrl) {
-          dom.imageUrlInput.focus();
-        } else {
-          dom.titleInput.focus();
-        }
-      }, 60);
-    }
-
-    function closeAddEditModal() {
-      dom.addEditModal.classList.add('hidden');
-      dom.addEditModal.classList.remove('flex');
-      currentModalImageData = '';
-    }
-
-    dom.btnOpenAddModal.addEventListener('click', () => openAddEditModal(null, false));
-    dom.emptyAddBtn.addEventListener('click', () => openAddEditModal(null, false));
-    dom.btnQuickUrlMode.addEventListener('click', () => openAddEditModal(null, true));
-    dom.btnCloseAddModal.addEventListener('click', closeAddEditModal);
-    dom.btnCancelModal.addEventListener('click', closeAddEditModal);
-
-    dom.btnRemovePreview.addEventListener('click', () => {
-      setModalPreview('');
-      dom.modalFileInput.value = '';
-    });
-
-    // 모달 파일 선택
-    dom.modalFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const dataUrl = await fileToCompressedDataUrl(file);
-        setModalPreview(dataUrl);
-        if (!dom.titleInput.value.trim()) {
-          dom.titleInput.value = file.name.replace(/\.[^/.]+$/, '');
-        }
-        showToast('이미지를 불러왔어요.');
-      } catch (err) {
-        showToast(err.message || '이미지 처리에 실패했습니다.', 'error');
-      }
-    });
-
-    // 모달 URL 적용
-    dom.btnApplyUrl.addEventListener('click', () => {
-      const url = dom.imageUrlInput.value.trim();
-      if (!url) {
-        showToast('이미지 URL을 입력해 주세요.', 'error');
-        return;
-      }
-      setModalPreview(url);
-      showToast('URL 이미지를 미리보기에 반영했어요.', 'info');
-    });
-
-    // 모달 드래그앤드롭
-    ['dragenter', 'dragover'].forEach((evName) => {
-      dom.modalDropZone.addEventListener(evName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dom.modalDropZone.classList.add('drop-active');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((evName) => {
-      dom.modalDropZone.addEventListener(evName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dom.modalDropZone.classList.remove('drop-active');
-      });
-    });
-
-    dom.modalDropZone.addEventListener('drop', async (e) => {
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (!file) return;
-      try {
-        const dataUrl = await fileToCompressedDataUrl(file);
-        setModalPreview(dataUrl);
-        if (!dom.titleInput.value.trim()) {
-          dom.titleInput.value = file.name.replace(/\.[^/.]+$/, '');
-        }
-        showToast('드롭한 이미지를 반영했어요.');
-      } catch (err) {
-        showToast(err.message || '이미지를 불러올 수 없습니다.', 'error');
-      }
-    });
-
-    // 모달 폼 제출 (저장)
-    dom.referenceForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const title = dom.titleInput.value.trim();
-      const category = dom.categorySelect.value;
-      const memo = dom.memoInput.value.trim();
-      const isFavorite = dom.favCheckbox.checked;
-      const typedUrl = dom.imageUrlInput.value.trim();
-
-      const finalImage = currentModalImageData || typedUrl;
-
-      if (!finalImage) {
-        showToast('이미지를 선택하거나 붙여넣기, 또는 URL을 입력해 주세요.', 'error');
-        return;
-      }
-
-      const existingId = dom.editId.value;
-      if (existingId) {
-        const idx = state.references.findIndex((r) => r.id === existingId);
-        if (idx !== -1) {
-          state.references[idx] = {
-            ...state.references[idx],
-            title,
-            category,
-            memo,
-            isFavorite,
-            imageUrl: finalImage
-          };
-          saveToStorage();
-          renderAll();
-          if (state.activeLightboxId === existingId) {
-            openLightbox(existingId);
-          }
-          closeAddEditModal();
-          showToast('레퍼런스가 수정되었습니다!');
-        }
-      } else {
-        const newRef = {
-          id: 'ref-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-          title,
-          category,
-          memo,
-          imageUrl: finalImage,
-          isFavorite,
-          createdAt: Date.now()
-        };
-        state.references.unshift(newRef);
-        saveToStorage();
-        renderAll();
-        closeAddEditModal();
-        showToast('새 단추 케이스 레퍼런스가 저장되었습니다!');
-      }
-    });
-
-    // =====================================================================
-    // 빠른 드래그앤드롭 / 다중 파일 선택 / 전역 Ctrl+V(Cmd+V) 붙여넣기
-    // =====================================================================
-    dom.quickFileInput.addEventListener('change', async (e) => {
-      if (e.target.files && e.target.files.length > 0) {
-        await addMultipleFilesQuickly(e.target.files);
-        e.target.value = '';
-      }
-    });
-
-    ['dragenter', 'dragover'].forEach((evName) => {
-      dom.quickDropZone.addEventListener(evName, (e) => {
-        e.preventDefault();
-        dom.quickDropZone.classList.add('drop-active');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((evName) => {
-      dom.quickDropZone.addEventListener(evName, (e) => {
-        e.preventDefault();
-        dom.quickDropZone.classList.remove('drop-active');
-      });
-    });
-
-    dom.quickDropZone.addEventListener('drop', async (e) => {
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        await addMultipleFilesQuickly(e.dataTransfer.files);
-      }
-    });
-
-    // 윈도우 전체 드래그앤드롭 지원 (어디에 놓아도 빠르게 추가)
-    let windowDragCounter = 0;
-    window.addEventListener('dragenter', (e) => {
-      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
-        e.preventDefault();
-        windowDragCounter++;
-        dom.quickDropZone.classList.add('drop-active');
-      }
-    });
-    window.addEventListener('dragover', (e) => {
-      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
-        e.preventDefault();
-      }
-    });
-    window.addEventListener('dragleave', () => {
-      windowDragCounter = Math.max(0, windowDragCounter - 1);
-      if (windowDragCounter === 0) {
-        dom.quickDropZone.classList.remove('drop-active');
-      }
-    });
-    window.addEventListener('drop', async (e) => {
-      windowDragCounter = 0;
-      dom.quickDropZone.classList.remove('drop-active');
-      if (e.target.closest('#modalDropZone')) return;
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        e.preventDefault();
-        await addMultipleFilesQuickly(e.dataTransfer.files);
-      }
-    });
-
-    // 클립보드 이미지 붙여넣기 (Ctrl+V / Cmd+V)
-    window.addEventListener('paste', async (e) => {
-      // 텍스트 입력칸에 커서가 있는 경우(URL 입력 등)는 방해하지 않음
-      const activeTag = document.activeElement && document.activeElement.tagName.toLowerCase();
-      const isTextInput =
-        activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
-
-      const items = e.clipboardData && e.clipboardData.items;
-      if (!items) return;
-
-      const imageFiles = [];
-      for (const item of items) {
-        if (item.kind === 'file' && item.type.startsWith('image/')) {
-          const blob = item.getAsFile();
-          if (blob) {
-            const ext = (item.type.split('/')[1] || 'png').replace('+xml', '');
-            const namedFile = new File([blob], `클립보드-단추-레퍼런스.${ext}`, { type: item.type });
-            imageFiles.push(namedFile);
-          }
-        }
-      }
-
-      if (imageFiles.length === 0) return;
-
-      // 추가/수정 모달이 열려 있다면 모달 미리보기에 바로 넣기
-      const isModalOpen = !dom.addEditModal.classList.contains('hidden');
-      if (isModalOpen) {
-        e.preventDefault();
-        try {
-          const dataUrl = await fileToCompressedDataUrl(imageFiles[0]);
-          setModalPreview(dataUrl);
-          if (!dom.titleInput.value.trim()) {
-            dom.titleInput.value = '클립보드 붙여넣기 레퍼런스';
-          }
-          showToast('클립보드 이미지를 모달에 붙여넣었어요!');
-        } catch (err) {
-          showToast('클립보드 이미지를 읽을 수 없습니다.', 'error');
-        }
-        return;
-      }
-
-      if (!isTextInput) {
-        e.preventDefault();
-        await addMultipleFilesQuickly(imageFiles);
-      }
-    });
-
-    // =====================================================================
-    // 라이트박스 프리뷰 모달
-    // =====================================================================
-    function openLightbox(id) {
-      const item = state.references.find((r) => r.id === id);
-      if (!item) return;
-
-      state.activeLightboxId = item.id;
-      dom.lbCategoryBadge.textContent = item.category || '기타';
-      dom.lbTitle.textContent = item.title || '제목 없음';
-      dom.lbImage.src = item.imageUrl;
-      dom.lbImage.alt = item.title;
-      dom.lbMemo.textContent = item.memo || '등록된 메모가 없습니다.';
-      dom.lbDate.textContent = formatKoreanDate(item.createdAt);
-
-      dom.lbFavBtn.textContent = item.isFavorite ? '★ 즐겨찾기됨' : '☆ 즐겨찾기';
-      dom.lbFavBtn.className = item.isFavorite
-        ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-crimson text-white transition cursor-pointer'
-        : 'px-3 py-1.5 rounded-xl text-xs font-semibold border border-crimson/25 bg-paper hover:bg-crimsonSoft text-crimson transition cursor-pointer';
-
-      dom.lightboxModal.classList.remove('hidden');
-      dom.lightboxModal.classList.add('flex');
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
     }
 
     function closeLightbox() {
-      dom.lightboxModal.classList.add('hidden');
-      dom.lightboxModal.classList.remove('flex');
-      state.activeLightboxId = null;
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      lightboxImg.src = '';
     }
 
-    dom.btnCloseLightbox.addEventListener('click', closeLightbox);
-    dom.lbCloseBottomBtn.addEventListener('click', closeLightbox);
-    dom.lightboxModal.addEventListener('click', (e) => {
-      if (e.target === dom.lightboxModal) closeLightbox();
-    });
-
-    dom.lbFavBtn.addEventListener('click', () => {
-      if (!state.activeLightboxId) return;
-      toggleFavorite(state.activeLightboxId);
-      if (state.activeLightboxId) openLightbox(state.activeLightboxId);
-    });
-
-    dom.lbEditBtn.addEventListener('click', () => {
-      if (!state.activeLightboxId) return;
-      const targetId = state.activeLightboxId;
-      openAddEditModal(targetId, false);
-    });
-
-    dom.lbDeleteBtn.addEventListener('click', () => {
-      if (!state.activeLightboxId) return;
-      deleteReference(state.activeLightboxId);
-    });
-
-    // ESC 키로 모달 닫기
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!dom.confirmModal.classList.contains('hidden')) {
-          closeConfirmModal();
-        } else if (!dom.addEditModal.classList.contains('hidden')) {
-          closeAddEditModal();
-        } else if (!dom.lightboxModal.classList.contains('hidden')) {
-          closeLightbox();
-        }
-      }
-    });
-
-    // =====================================================================
-    // 검색 · 정렬 · 그리드 밀도 · 샘플/초기화 · JSON 백업/복원
-    // =====================================================================
-    dom.searchInput.addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      dom.btnClearSearch.classList.toggle('hidden', !state.searchQuery.trim());
-      renderReferenceGrid();
-    });
-
-    dom.btnClearSearch.addEventListener('click', () => {
-      state.searchQuery = '';
-      dom.searchInput.value = '';
-      dom.btnClearSearch.classList.add('hidden');
-      renderReferenceGrid();
-    });
-
-    function updateSortButtons() {
-      if (state.sortBy === 'newest') {
-        dom.sortNewest.className = 'px-2.5 py-1.5 rounded-lg font-semibold bg-pine text-white transition cursor-pointer';
-        dom.sortFavFirst.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer';
-      } else {
-        dom.sortFavFirst.className = 'px-2.5 py-1.5 rounded-lg font-semibold bg-crimson text-white transition cursor-pointer';
-        dom.sortNewest.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer';
-      }
-    }
-
-    dom.sortNewest.addEventListener('click', () => {
-      state.sortBy = 'newest';
-      updateSortButtons();
-      renderReferenceGrid();
-    });
-
-    dom.sortFavFirst.addEventListener('click', () => {
-      state.sortBy = 'favFirst';
-      updateSortButtons();
-      renderReferenceGrid();
-    });
-
-    function updateDensityButtons() {
-      if (state.density === 'compact') {
-        dom.densityCompact.className = 'px-2.5 py-1.5 rounded-lg font-semibold bg-crimson text-white transition cursor-pointer';
-        dom.densityComfortable.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer';
-      } else {
-        dom.densityComfortable.className = 'px-2.5 py-1.5 rounded-lg font-semibold bg-pine text-white transition cursor-pointer';
-        dom.densityCompact.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-pineDark hover:bg-pine/10 transition cursor-pointer';
-      }
-    }
-
-    dom.densityCompact.addEventListener('click', () => {
-      state.density = 'compact';
-      updateDensityButtons();
-      renderReferenceGrid();
-    });
-
-    dom.densityComfortable.addEventListener('click', () => {
-      state.density = 'comfortable';
-      updateDensityButtons();
-      renderReferenceGrid();
-    });
-
-    function loadSampleReferences() {
-      openConfirmModal(
-        '샘플 레퍼런스 불러오기',
-        '단추 케이스 크리스마스 샘플 4개를 추가할까요? (기존에 모은 레퍼런스는 유지됩니다.)',
-        () => {
-          const freshSamples = SAMPLE_REFERENCES.map((s, idx) => ({
-            ...s,
-            id: 'sample-' + Date.now() + '-' + idx,
-            createdAt: Date.now() - idx * 60000
-          }));
-          state.references = [...freshSamples, ...state.references];
-          saveToStorage();
-          renderAll();
-          showToast('크리스마스 단추 케이스 샘플 4개를 불러왔어요!');
-        }
-      );
-    }
-
-    dom.btnLoadSamples.addEventListener('click', loadSampleReferences);
-    dom.emptySampleBtn.addEventListener('click', loadSampleReferences);
-
-    dom.btnResetAll.addEventListener('click', () => {
-      if (state.references.length === 0) {
-        showToast('이미 비어 있는 아카이브입니다.', 'info');
+    function renderGrid() {
+      if (images.length === 0) {
+        imageGrid.innerHTML = '';
         return;
       }
-      openConfirmModal(
-        '전체 초기화',
-        '저장된 모든 레퍼런스 이미지와 메모를 삭제할까요? 삭제 전 JSON 내보내기로 백업하는 것을 권장해요.',
-        () => {
-          state.references = [];
-          state.selectedCategory = '전체';
-          saveToStorage();
-          renderAll();
-          showToast('아카이브가 초기화되었습니다.', 'info');
-        }
-      );
-    });
 
-    // JSON 백업 내보내기
-    dom.btnExportJson.addEventListener('click', () => {
-      try {
-        const payload = {
-          brand: 'Buttony (버트니)',
-          theme: 'TACTILE COZY · CHRISTMAS ARCHIVE',
-          exportedAt: new Date().toISOString(),
-          references: state.references
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const dateStamp = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `buttony-reference-backup-${dateStamp}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('JSON 백업 파일을 다운로드했어요!');
-      } catch (err) {
-        console.error(err);
-        showToast('JSON 내보내기에 실패했습니다.', 'error');
-      }
-    });
+      imageGrid.innerHTML = images
+        .map((item) => `
+          <div class="group relative aspect-square rounded-2xl overflow-hidden bg-paperCard border border-pine/15 shadow-sm">
+            <img
+              src="${item.src}"
+              alt="BUTTONY"
+              class="w-full h-full object-cover cursor-pointer transition-transform duration-200 group-hover:scale-[1.03]"
+              data-src="${encodeURIComponent(item.src)}"
+            />
+            <button
+              type="button"
+              aria-label="삭제"
+              title="삭제"
+              data-del-id="${item.id}"
+              class="absolute top-2 left-2 z-10 w-7 h-7 rounded-full bg-crimson/90 hover:bg-crimsonDark text-white text-sm leading-none flex items-center justify-center shadow transition cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+        `)
+        .join('');
 
-    // JSON 백업 가져오기
-    dom.importJsonInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+      imageGrid.querySelectorAll('img[data-src]').forEach((imgEl) => {
+        imgEl.addEventListener('click', () => {
+          openLightbox(decodeURIComponent(imgEl.getAttribute('data-src')));
+        });
+      });
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const importedList = Array.isArray(parsed)
-            ? parsed
-            : Array.isArray(parsed.references)
-            ? parsed.references
-            : null;
-
-          if (!importedList) {
-            showToast('올바른 버트니 JSON 백업 파일이 아닙니다.', 'error');
-            return;
-          }
-
-          const sanitized = importedList
-            .filter((item) => item && typeof item.imageUrl === 'string')
-            .map((item, idx) => ({
-              id: item.id || 'imp-' + Date.now() + '-' + idx,
-              title: String(item.title || '가져온 레퍼런스'),
-              category: CATEGORIES.includes(item.category) ? item.category : CATEGORIES[1],
-              memo: String(item.memo || ''),
-              imageUrl: item.imageUrl,
-              isFavorite: Boolean(item.isFavorite),
-              createdAt: Number(item.createdAt) || Date.now() - idx * 1000
-            }));
-
-          state.references = [...sanitized, ...state.references];
-          saveToStorage();
-          renderAll();
-          showToast(`${sanitized.length}개의 레퍼런스를 가져왔어요!`);
-        } catch (err) {
-          console.error(err);
-          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error');
-        } finally {
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // =====================================================================
-    // 유틸리티 함수
-    // =====================================================================
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeAttr(str) {
-      return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function formatKoreanDate(ts) {
-      if (!ts) return '-';
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return '-';
-      return d.toLocaleDateString('ko-KR', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
+      imageGrid.querySelectorAll('button[data-del-id]').forEach((btnEl) => {
+        btnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteImage(btnEl.getAttribute('data-del-id'));
+        });
       });
     }
 
-    // =====================================================================
-    // 초기화 실행
-    // =====================================================================
-    loadFromStorage();
-    updateSortButtons();
-    updateDensityButtons();
-    renderAll();
+    // 스티치 박스 클릭 및 키보드 접근성
+    stitchUploadBox.addEventListener('click', () => fileInput.click());
+    stitchUploadBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener('change', async (e) => {
+      await handleIncomingFiles(e.target.files);
+      fileInput.value = '';
+    });
+
+    // 드래그앤드롭 지원
+    ['dragenter', 'dragover'].forEach((eventName) => {
+      stitchUploadBox.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        stitchUploadBox.classList.add('drag-over');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((eventName) => {
+      stitchUploadBox.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        stitchUploadBox.classList.remove('drag-over');
+      });
+    });
+
+    stitchUploadBox.addEventListener('drop', async (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        await handleIncomingFiles(e.dataTransfer.files);
+      }
+    });
+
+    // 전역 드래그앤드롭 및 클립보드 붙여넣기 (Ctrl+V / Cmd+V)
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        await handleIncomingFiles(e.dataTransfer.files);
+      }
+    });
+
+    window.addEventListener('paste', async (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+
+      const pastedFiles = [];
+      for (const item of items) {
+        if (item.kind === 'file' && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) pastedFiles.push(blob);
+        }
+      }
+
+      if (pastedFiles.length > 0) {
+        e.preventDefault();
+        await handleIncomingFiles(pastedFiles);
+      }
+    });
+
+    // 라이트박스 닫기
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // 초기 실행
+    loadImages();
+    renderGrid();
   </script>
 </body>
 </html>
